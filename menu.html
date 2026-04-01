@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bo-K-Dittos BAKERY - Menú</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ditto-purple: #C8B0F0;
+  --ditto-pink: #F0A0D0;
+  --ditto-dark: #8B6FB8;
+  --ditto-light: #F8F8F8;
+}
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, var(--ditto-light) 0%, var(--ditto-purple) 50%, var(--ditto-pink) 100%);
+  min-height: 100vh;
+}
+.game-title {
+  font-family: 'Press Start 2P', cursive;
+  text-shadow: 4px 4px 0px var(--ditto-dark), -2px -2px 0px #FFCB05, 2px -2px 0px #FFCB05, -2px 2px 0px #FFCB05, 2px 2px 0px #FFCB05;
+  color: white;
+}
+.menu-card {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(139, 111, 184, 0.3);
+  border: 3px solid var(--ditto-purple);
+  transition: transform 0.3s;
+}
+.menu-card:hover {
+  transform: translateY(-8px);
+}
+.menu-image {
+  height: 200px;
+  width: 100%;
+  object-fit: cover;
+}
+.menu-info {
+  padding: 1.5rem;
+}
+.menu-title {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 0.8rem;
+  color: var(--ditto-dark);
+  margin-bottom: 1rem;
+}
+.price-tag {
+  background: linear-gradient(90deg, var(--ditto-purple), var(--ditto-pink));
+  color: white;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-weight: bold;
+  font-size: 0.9rem;
+  display: inline-block;
+  margin: 4px;
+}
+.pokeball {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 60px;
+  height: 60px;
+  background: radial-gradient(circle at 30% 30%, white 40%, #FFCB05 41%, #FFCB05 45%, #3B4CCA 46%);
+  border-radius: 50%;
+  border: 4px solid #333;
+  animation: spin 3s linear infinite;
+}
+@keyframes spin {
+  100% { transform: rotate(360deg); }
+}
+</style>
+</head>
+<body>
+<div class="container mx-auto px-4 py-8">
+  <!-- Header -->
+  <div class="text-center mb-12">
+    <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/132.png" class="w-24 h-24 mx-auto mb-4">
+    <h1 class="game-title text-3xl md:text-4xl mb-4">Bo-K-Dittos</h1>
+    <p class="text-xl" style="color: var(--ditto-dark); font-family: 'Press Start 2P'">MENÚ DE POSTRES</p>
+  </div>
+
+  <!-- Menu Grid -->
+  <div id="menu-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+    <div class="text-center py-20">
+      <div class="animate-pulse text-2xl" style="color: var(--ditto-dark)">Cargando menú...</div>
+    </div>
+  </div>
+</div>
+
+<div class="pokeball"></div>
+
+<script>
+const API_URL = 'https://script.google.com/macros/s/REEMPLAZA_CON_TU_URL_AQUI/exec';
+
+async function loadMenu() {
+  try {
+    const res = await fetch(`${API_URL}?action=read&table=recetas`);
+    const result = await res.json();
+    
+    if (!result.success) throw new Error('Error al cargar');
+    
+    const grid = document.getElementById('menu-grid');
+    const recetas = result.data.filter(r => r.activo !== false);
+    
+    if (recetas.length === 0) {
+      grid.innerHTML = '<div class="text-center py-20 col-span-full"><p class="text-xl" style="color: var(--ditto-dark)">Próximamente...</p></div>';
+      return;
+    }
+    
+    grid.innerHTML = '';
+    recetas.forEach(r => {
+      const imgs = r.imagenes ? r.imagenes.split(',') : [];
+      const img = imgs.length > 0 ? imgs[0].includes('uc?export=view') ? imgs[0] : `https://drive.google.com/uc?export=view&id=${imgs[0].match(/[-\w]{25,}/)?.[0]}` : 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/132.png';
+      
+      const card = document.createElement('div');
+      card.className = 'menu-card';
+      card.innerHTML = `
+        <img src="${img}" class="menu-image" onerror="this.src='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/132.png'">
+        <div class="menu-info">
+          <h3 class="menu-title">${r.nombre}</h3>
+          <div class="text-center">
+            ${r.precio_venta_completo ? `<span class="price-tag">🍰 COMPLETO: $${r.precio_venta_completo}</span>` : ''}
+            ${r.precio_venta_porcion ? `<span class="price-tag">🍴 PORCIÓN: $${r.precio_venta_porcion}</span>` : ''}
+          </div>
+          <p class="text-sm mt-4" style="color: var(--ditto-dark)">${r.porciones_total || 0} porciones</p>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+  } catch (e) {
+    document.getElementById('menu-grid').innerHTML = '<div class="text-center py-20 col-span-full"><p class="text-xl" style="color: var(--ditto-dark)">Error al cargar menú</p></div>';
+  }
+}
+
+// Auto-refresh every 30 seconds
+loadMenu();
+setInterval(loadMenu, 30000);
+</script>
+</body>
+</html>

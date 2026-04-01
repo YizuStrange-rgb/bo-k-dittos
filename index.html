@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bo-K-Dittos BAKERY</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css" />
+<script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+<style>
+:root {
+  --ditto-purple: #C8B0F0;
+  --ditto-pink: #F0A0D0;
+  --ditto-dark: #8B6FB8;
+  --ditto-light: #F8F8F8;
+  --ditto-shadow: #6B5B95;
+  --poke-yellow: #FFCB05;
+  --poke-blue: #3B4CCA;
+}
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, var(--ditto-light) 0%, var(--ditto-purple) 50%, var(--ditto-pink) 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+.game-title {
+  font-family: 'Press Start 2P', cursive;
+  text-shadow: 4px 4px 0px var(--ditto-shadow), -2px -2px 0px var(--poke-yellow), 2px -2px 0px var(--poke-yellow), -2px 2px 0px var(--poke-yellow), 2px 2px 0px var(--poke-yellow);
+  color: white;
+  letter-spacing: 2px;
+}
+.game-subtitle {
+  font-family: 'Press Start 2P', cursive;
+  color: var(--ditto-dark);
+  font-size: 0.8rem;
+}
+.cookie-button {
+  background: linear-gradient(90deg, var(--ditto-purple), var(--ditto-pink));
+  border-radius: 50px;
+  padding: 12px 24px;
+  font-family: 'Press Start 2P', cursive;
+  font-size: 0.7rem;
+  color: white;
+  border: 4px solid var(--ditto-dark);
+  transition: all 0.3s ease;
+  box-shadow: 0 6px 0 var(--ditto-shadow);
+  cursor: pointer;
+}
+.cookie-button:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 0 var(--ditto-shadow);
+}
+.cookie-button:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 var(--ditto-shadow);
+}
+.sidebar {
+  background: rgba(248, 248, 248, 0.95);
+  backdrop-filter: blur(10px);
+  min-height: 100vh;
+  border-right: 6px solid var(--ditto-purple);
+}
+.menu-item {
+  margin: 8px 0;
+  padding: 14px;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  color: var(--ditto-dark);
+}
+.menu-item:hover {
+  background: var(--ditto-purple);
+  color: white;
+  transform: scale(1.03);
+}
+.menu-item.active {
+  background: linear-gradient(90deg, var(--ditto-purple), var(--ditto-pink));
+  color: white;
+  box-shadow: 0 4px 12px rgba(139, 111, 184, 0.4);
+}
+.menu-icon {
+  margin-right: 12px;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  color: var(--ditto-dark);
+}
+.menu-item.active .menu-icon { color: white; }
+.dashboard-card {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 20px;
+  padding: 1.5rem;
+  box-shadow: 0 8px 20px rgba(139, 111, 184, 0.2);
+  border: 3px solid var(--ditto-purple);
+  transition: transform 0.3s ease;
+}
+.dashboard-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 30px rgba(139, 111, 184, 0.3);
+}
+.card-title {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 0.7rem;
+  color: var(--ditto-dark);
+  margin-bottom: 1rem;
+}
+.card-value {
+  font-size: 2rem;
+  font-weight: bold;
+  color: var(--ditto-purple);
+}
+.table-container {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(139, 111, 184, 0.2);
+  border: 3px solid var(--ditto-purple);
+}
+.custom-table thead {
+  background: linear-gradient(90deg, var(--ditto-purple), var(--ditto-pink));
+}
+.custom-table th {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 0.6rem;
+  color: white;
+  padding: 12px;
+}
+.custom-table td {
+  padding: 14px;
+  border-bottom: 2px solid var(--ditto-light);
+  color: var(--ditto-dark);
+}
+.custom-table tbody tr:hover {
+  background: var(--ditto-light);
+}
+.modal-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(107, 91, 149, 0.8);
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(5px);
+}
+.modal-content {
+  background: white;
+  border-radius: 24px;
+  padding: 2.5rem;
+  width: 90%;
+  max-width: 900px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 60px rgba(139, 111, 184, 0.4);
+  border: 4px solid var(--ditto-purple);
+}
+.modal-header {
+  font-family: 'Press Start 2P', cursive;
+  color: var(--ditto-dark);
+  font-size: 1.2rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 3px dashed var(--ditto-purple);
+  padding-bottom: 1rem;
+}
+.modal-close {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  font-size: 1.5rem;
+  color: var(--ditto-dark);
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+.modal-close:hover { transform: rotate(90deg); }
+.form-group { margin-bottom: 1.2rem; }
+.form-label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  color: var(--ditto-dark);
+  font-family: 'Press Start 2P', cursive;
+  font-size: 0.6rem;
+}
+.form-input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 3px solid var(--ditto-purple);
+  border-radius: 12px;
+  font-size: 1rem;
+  transition: all 0.3s;
+  background: var(--ditto-light);
+}
+.form-input:focus {
+  outline: none;
+  border-color: var(--ditto-pink);
+  box-shadow: 0 0 0 4px rgba(240, 160, 208, 0.3);
+}
+.form-select {
+  width: 100%;
+  padding: 12px 16px;
+  border: 3px solid var(--ditto-purple);
+  border-radius: 12px;
+  background: var(--ditto-light);
+  font-size: 1rem;
+}
+.form-textarea {
+  width: 100%;
+  padding: 12px 16px;
+  border: 3px solid var(--ditto-purple);
+  border-radius: 12px;
+  font-size: 1rem;
+  min-height: 120px;
+  resize: vertical;
+  background: var(--ditto-light);
+}
+.form-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 2rem;
+}
+.login-container {
+  max-width: 480px;
+  width: 100%;
+  padding: 3rem;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 24px;
+  box-shadow: 0 20px 60px rgba(139, 111, 184, 0.4);
+  border: 4px solid var(--ditto-purple);
+}
+.login-logo { margin-bottom: 2rem; text-align: center; }
+.login-logo img { width: 140px; height: auto; }
+.login-title {
+  text-align: center;
+  margin-bottom: 0.5rem;
+  font-size: 1.5rem;
+}
+.login-subtitle {
+  text-align: center;
+  color: var(--ditto-dark);
+  margin-bottom: 2rem;
+  font-family: 'Press Start 2P', cursive;
+  font-size: 0.7rem;
+}
+.login-button {
+  width: 100%;
+  padding: 16px;
+  background: linear-gradient(90deg, var(--ditto-purple), var(--ditto-pink));
+  border: 4px solid var(--ditto-dark);
+  border-radius: 30px;
+  font-size: 1rem;
+  font-family: 'Press Start 2P', cursive;
+  font-size: 0.7rem;
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: 0 6px 0 var(--ditto-shadow);
+}
+.login-button:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 0 var(--ditto-shadow);
+}
+.cost-card {
+  background: linear-gradient(135deg, var(--ditto-light), white);
+  border-radius: 12px;
+  padding: 1rem;
+  border: 2px solid var(--ditto-purple);
+}
+.cost-label {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 0.5rem;
+  color: var(--ditto-dark);
+  margin-bottom: 0.5rem;
+}
+.cost-value {
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: var(--ditto-purple);
+}
+.cost-value.profit { color: #4CAF50; }
+.cost-value.loss { color: #F44336; }
+.dropzone {
+  border: 3px dashed var(--ditto-purple);
+  border-radius: 16px;
+  padding: 40px;
+  text-align: center;
+  color: var(--ditto-dark);
+  cursor: pointer;
+  transition: all 0.3s;
+  background: var(--ditto-light);
+}
+.dropzone:hover {
+  background: rgba(200, 176, 240, 0.2);
+  border-color: var(--ditto-pink);
+}
+.image-preview-container {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+  overflow-x: auto;
+  padding-bottom: 12px;
+}
+.image-preview {
+  width: 100px;
+  height: 100px;
+  border-radius: 12px;
+  object-fit: cover;
+  border: 3px solid var(--ditto-purple);
+  transition: all 0.2s;
+}
+.image-preview:hover {
+  transform: scale(1.1);
+  border-color: var(--ditto-pink);
+}
+.progress-container {
+  background: var(--ditto-light);
+  border-radius: 20px;
+  height: 24px;
+  overflow: hidden;
+  margin: 12px 0;
+  border: 2px solid var(--ditto-purple);
+}
+.progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--ditto-purple), var(--ditto-pink));
+  border-radius: 20px;
+  transition: width 1s ease;
+}
+.loaders { display: flex; justify-content: center; align-items: center; height: 100px; }
+.loader {
+  width: 24px;
+  height: 24px;
+  background: var(--ditto-purple);
+  border-radius: 50%;
+  margin: 0 8px;
+  animation: bounce 0.8s infinite alternate;
+}
+.loader:nth-child(2) { animation-delay: 0.2s; background: var(--ditto-pink); }
+.loader:nth-child(3) { animation-delay: 0.4s; background: var(--ditto-dark); }
+@keyframes bounce {
+  from { transform: translateY(0); }
+  to { transform: translateY(-24px); }
+}
+.toggle-password {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  color: var(--ditto-dark);
+}
+.pokeball-decoration {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 60px;
+  height: 60px;
+  background: radial-gradient(circle at 30% 30%, white 40%, var(--poke-yellow) 41%, var(--poke-yellow) 45%, var(--poke-blue) 46%);
+  border-radius: 50%;
+  border: 4px solid #333;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  z-index: 999;
+}
+.pokeball-decoration::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: #333;
+  transform: translateY(-50%);
+}
+.pokeball-decoration::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 16px;
+  height: 16px;
+  background: white;
+  border: 4px solid #333;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+@media (max-width: 768px) {
+  .sidebar { min-height: auto; border-right: none; border-bottom: 6px solid var(--ditto-purple); }
+  .game-title { font-size: 1.2rem !important; }
+}
+</style>
+</head>
+<body>
+<div id="app-container" class="h-screen w-full flex flex-col">
+  <!-- Login -->
+  <div id="login-screen" class="flex items-center justify-center h-screen">
+    <div class="login-container">
+      <div class="login-logo">
+        <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/132.png" alt="Ditto Logo">
+      </div>
+      <h1 class="login-title game-title">Bo-K-Dittos</h1>
+      <p class="login-subtitle">BAKERY MANAGER</p>
+      <form id="login-form" class="space-y-4">
+        <div class="form-group relative">
+          <label class="form-label">USUARIO</label>
+          <input type="text" id="username" class="form-input" required>
+        </div>
+        <div class="form-group relative">
+          <label class="form-label">CONTRASEÑA</label>
+          <input type="password" id="password" class="form-input" required>
+          <i class="fa fa-eye toggle-password" onclick="togglePasswordVisibility()"></i>
+        </div>
+        <button type="submit" class="login-button mt-6">INGRESAR</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Main App -->
+  <div id="main-app" class="hidden h-screen w-full flex flex-col">
+    <!-- Top Bar -->
+    <div class="bg-white px-6 py-4 shadow-lg flex justify-between items-center border-b-4" style="border-color: var(--ditto-purple)">
+      <div class="flex items-center gap-3">
+        <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/132.png" alt="Ditto" class="w-10 h-10">
+        <h1 class="game-title text-xl md:text-2xl" style="color: var(--ditto-dark)">Bo-K-Dittos</h1>
+      </div>
+      <div class="flex items-center gap-4">
+        <span id="user-name" class="font-medium" style="color: var(--ditto-dark)">Usuario</span>
+        <span id="user-role" class="px-3 py-1 rounded-full text-xs font-semibold" style="background: var(--ditto-purple); color: white">Admin</span>
+        <button id="logout-button" class="cookie-button" style="font-size: 0.6rem; padding: 8px 16px">
+          <i class="fas fa-sign-out-alt mr-2"></i>SALIR
+        </button>
+      </div>
+    </div>
+
+    <!-- Content -->
+    <div class="flex flex-grow overflow-hidden">
+      <!-- Sidebar -->
+      <div class="sidebar w-64 flex-shrink-0 md:block hidden p-4">
+        <div class="menu-item active" data-section="dashboard">
+          <span class="menu-icon"><i class="fas fa-chart-pie"></i></span>
+          <span>DASHBOARD</span>
+        </div>
+        <div class="menu-item" data-section="recipes">
+          <span class="menu-icon"><i class="fas fa-birthday-cake"></i></span>
+          <span>RECETAS</span>
+        </div>
+        <div class="menu-item" data-section="materials">
+          <span class="menu-icon"><i class="fas fa-shopping-basket"></i></span>
+          <span>MATERIAS PRIMAS</span>
+        </div>
+        <div class="menu-item" data-section="sales">
+          <span class="menu-icon"><i class="fas fa-cash-register"></i></span>
+          <span>VENTAS</span>
+        </div>
+        <div class="menu-item" data-section="costs">
+          <span class="menu-icon"><i class="fas fa-calculator"></i></span>
+          <span>COSTOS</span>
+        </div>
+        <div class="menu-item admin-only" data-section="users">
+          <span class="menu-icon"><i class="fas fa-users-cog"></i></span>
+          <span>USUARIOS</span>
+        </div>
+      </div>
+
+      <!-- Content Area -->
+      <div class="flex-grow p-6 overflow-auto">
+        <!-- Dashboard -->
+        <section id="dashboard-section" class="content-section">
+          <h2 class="game-subtitle text-2xl mb-6" style="color: var(--ditto-dark)">PANEL DE CONTROL</h2>
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+            <div class="dashboard-card">
+              <div class="card-title"><i class="fas fa-money-bill-wave mr-2"></i>VENTAS HOY</div>
+              <div class="card-value" id="dash-sales">$0.00</div>
+            </div>
+            <div class="dashboard-card">
+              <div class="card-title"><i class="fas fa-chart-line mr-2"></i>UTILIDAD NETA</div>
+              <div class="card-value profit" id="dash-profit">$0.00</div>
+            </div>
+            <div class="dashboard-card">
+              <div class="card-title"><i class="fas fa-flag-checkered mr-2"></i>META SEMANAL</div>
+              <div class="card-value" id="dash-goal">$0.00</div>
+              <div class="progress-container"><div class="progress-bar" id="dash-progress" style="width:0%"></div></div>
+            </div>
+            <div class="dashboard-card">
+              <div class="card-title"><i class="fas fa-box mr-2"></i>PRODUCTOS</div>
+              <div class="card-value" id="dash-products">0</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Recipes -->
+        <section id="recipes-section" class="content-section hidden">
+          <div class="flex justify-between items-center mb-6">
+            <h2 class="game-subtitle text-2xl" style="color: var(--ditto-dark)">RECETAS</h2>
+            <button id="add-recipe-btn" class="cookie-button">
+              <i class="fas fa-plus mr-2"></i>NUEVA RECETA
+            </button>
+          </div>
+          <div class="table-container">
+            <table class="custom-table">
+              <thead>
+                <tr>
+                  <th>IMAGEN</th>
+                  <th>NOMBRE</th>
+                  <th>PORCIONES</th>
+                  <th>COSTO TOTAL</th>
+                  <th>PRECIO VENTA</th>
+                  <th>UTILIDAD</th>
+                  <th>ACCIONES</th>
+                </tr>
+              </thead>
+              <tbody id="recipes-table-body">
+                <tr><td colspan="7" class="text-center py-4">Cargando...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Materials -->
+        <section id="materials-section" class="content-section hidden">
+          <div class="flex justify-between items-center mb-6">
+            <h2 class="game-subtitle text-2xl" style="color: var(--ditto-dark)">MATERIAS PRIMAS</h2>
+            <button id="add-material-btn" class="cookie-button">
+              <i class="fas fa-plus mr-2"></i>NUEVO INGREDIENTE
+            </button>
+          </div>
+          <div class="table-container">
+            <table class="custom-table">
+              <thead>
+                <tr>
+                  <th>NOMBRE</th>
+                  <th>PRESENTACIÓN</th>
+                  <th>CANTIDAD</th>
+                  <th>UNIDAD</th>
+                  <th>PRECIO COMPRA</th>
+                  <th>PRECIO/UNIDAD</th>
+                  <th>ACCIONES</th>
+                </tr>
+              </thead>
+              <tbody id="materials-table-body">
+                <tr><td colspan="7" class="text-center py-4">Cargando...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Sales -->
+        <section id="sales-section" class="content-section hidden">
+          <h2 class="game-subtitle text-2xl mb-6" style="color: var(--ditto-dark)">VENTAS</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="dashboard-card">
+              <h3 class="card-title">REGISTRAR VENTA</h3>
+              <div class="form-group">
+                <label class="form-label">PRODUCTO</label>
+                <select id="sale-product" class="form-select"></select>
+              </div>
+              <div class="grid grid-cols-2 gap-4">
+                <div class="form-group">
+                  <label class="form-label">CANTIDAD</label>
+                  <input type="number" id="sale-quantity" class="form-input" min="1" value="1">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">TIPO</label>
+                  <select id="sale-type" class="form-select">
+                    <option value="completo">COMPLETO</option>
+                    <option value="porcion">PORCIÓN</option>
+                  </select>
+                </div>
+              </div>
+              <button id="complete-sale-btn" class="cookie-button w-full mt-4">
+                <i class="fas fa-check mr-2"></i>REGISTRAR VENTA
+              </button>
+            </div>
+            <div class="dashboard-card">
+              <h3 class="card-title">HISTORIAL</h3>
+              <div id="sales-history" class="space-y-2 max-h-80 overflow-y-auto"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Costs -->
+        <section id="costs-section" class="content-section hidden">
+          <h2 class="game-subtitle text-2xl mb-6" style="color: var(--ditto-dark)">COSTOS Y PRECIOS</h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+            <div class="cost-card">
+              <div class="cost-label">COSTOS FIJOS MENSUALES</div>
+              <div class="cost-value">$13,002.64</div>
+            </div>
+            <div class="cost-card">
+              <div class="cost-label">COSTE ELABORACIÓN</div>
+              <div class="cost-value">$13.00</div>
+            </div>
+            <div class="cost-card">
+              <div class="cost-label">MARGEN GANANCIA</div>
+              <div class="cost-value profit">150%</div>
+            </div>
+          </div>
+          <div class="dashboard-card">
+            <h3 class="card-title">ANÁLISIS DE RENTABILIDAD POR PRODUCTO</h3>
+            <div id="cost-analysis" class="space-y-4"></div>
+          </div>
+        </section>
+
+        <!-- Users -->
+        <section id="users-section" class="content-section hidden admin-only">
+          <div class="flex justify-between items-center mb-6">
+            <h2 class="game-subtitle text-2xl" style="color: var(--ditto-dark)">USUARIOS</h2>
+            <button id="add-user-btn" class="cookie-button">
+              <i class="fas fa-user-plus mr-2"></i>NUEVO USUARIO
+            </button>
+          </div>
+          <div class="table-container">
+            <table class="custom-table">
+              <thead>
+                <tr><th>USUARIO</th><th>ROL</th><th>PERMISOS</th><th>ACCIONES</th></tr>
+              </thead>
+              <tbody id="users-table">
+                <tr><td colspan="4" class="text-center py-4">Cargando...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recipe Modal -->
+  <div id="recipe-modal" class="modal-overlay">
+    <div class="modal-content">
+      <div class="modal-header">NUEVA RECETA</div>
+      <i class="fas fa-times modal-close"></i>
+      <form id="recipe-form">
+        <div class="form-group">
+          <label class="form-label">NOMBRE</label>
+          <input type="text" id="recipe-name" class="form-input" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">IMÁGENES</label>
+          <div class="dropzone" id="recipe-dropzone">
+            <i class="fas fa-cloud-upload-alt text-4xl mb-3" style="color: var(--ditto-purple)"></i>
+            <p>ARRASTRA IMÁGENES O CLIC PARA SUBIR</p>
+            <p class="text-sm mt-2" style="color: var(--ditto-dark)">Se guardarán en tu Google Drive</p>
+          </div>
+          <input type="file" id="recipe-images-input" class="hidden" accept="image/*" multiple>
+          <input type="text" id="recipe-images-urls" class="form-input mt-3" placeholder="URLs separadas por coma">
+          <div class="image-preview-container" id="recipe-images-preview"></div>
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div class="form-group">
+            <label class="form-label">PORCIONES</label>
+            <input type="number" id="recipe-portions" class="form-input" min="1" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">% GANANCIA</label>
+            <input type="number" id="recipe-profit-pct" class="form-input" min="0" max="500" value="150">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">ELABORACIÓN</label>
+          <textarea id="recipe-preparation" class="form-textarea" required></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label">INGREDIENTES</label>
+          <div id="ingredients-container"></div>
+          <button type="button" id="add-ingredient-btn" class="cookie-button mt-3">
+            <i class="fas fa-plus mr-2"></i>AGREGAR
+          </button>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-4 p-4" style="background: var(--ditto-light); border-radius: 12px; border: 2px solid var(--ditto-purple)">
+          <div>
+            <div class="cost-label">COSTO RECETA</div>
+            <div class="cost-value" id="recipe-cost-total">$0.00</div>
+          </div>
+          <div>
+            <div class="cost-label">COSTO PORCIÓN</div>
+            <div class="cost-value" id="recipe-cost-portion">$0.00</div>
+          </div>
+          <div>
+            <div class="cost-label">PRECIO VENTA</div>
+            <div class="cost-value" id="recipe-price-sale">$0.00</div>
+          </div>
+          <div>
+            <div class="cost-label">UTILIDAD</div>
+            <div class="cost-value profit" id="recipe-profit">$0.00</div>
+          </div>
+        </div>
+        <div class="form-buttons">
+          <button type="button" class="cookie-button modal-close" style="background: #ccc; border-color: #999; box-shadow: 0 6px 0 #999">CANCELAR</button>
+          <button type="submit" class="cookie-button">GUARDAR</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Material Modal -->
+  <div id="material-modal" class="modal-overlay">
+    <div class="modal-content">
+      <div class="modal-header">NUEVO INGREDIENTE</div>
+      <i class="fas fa-times modal-close"></i>
+      <form id="material-form">
+        <div class="form-group">
+          <label class="form-label">NOMBRE</label>
+          <input type="text" id="material-name" class="form-input" required>
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div class="form-group">
+            <label class="form-label">PRESENTACIÓN</label>
+            <input type="text" id="material-presentation" class="form-input" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">CANTIDAD</label>
+            <input type="number" id="material-amount" class="form-input" step="0.01" min="0.01" required>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div class="form-group">
+            <label class="form-label">UNIDAD BASE</label>
+            <select id="material-unit" class="form-select">
+              <option value="g">GRAMOS (g)</option>
+              <option value="ml">MILILITROS (ml)</option>
+              <option value="pza">PIEZAS (pza)</option>
+              <option value="kg">KILOS (kg)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">PRECIO COMPRA ($)</label>
+            <input type="number" id="material-price" class="form-input" step="0.01" min="0.01" required>
+          </div>
+        </div>
+        <div class="form-buttons">
+          <button type="button" class="cookie-button modal-close" style="background: #ccc; border-color: #999; box-shadow: 0 6px 0 #999">CANCELAR</button>
+          <button type="submit" class="cookie-button">GUARDAR</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- User Modal -->
+  <div id="user-modal" class="modal-overlay admin-only">
+    <div class="modal-content">
+      <div class="modal-header">NUEVO USUARIO</div>
+      <i class="fas fa-times modal-close"></i>
+      <form id="user-form">
+        <div class="form-group">
+          <label class="form-label">USUARIO</label>
+          <input type="text" id="user-name-input" class="form-input" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">CONTRASEÑA</label>
+          <input type="password" id="user-password" class="form-input" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">ROL</label>
+          <select id="user-role" class="form-select">
+            <option value="Admin">ADMIN</option>
+            <option value="Editor">EDITOR</option>
+          </select>
+        </div>
+        <div class="form-buttons">
+          <button type="button" class="cookie-button modal-close" style="background: #ccc; border-color: #999; box-shadow: 0 6px 0 #999">CANCELAR</button>
+          <button type="submit" class="cookie-button">GUARDAR</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Pokéball Decoration -->
+  <div class="pokeball-decoration"></div>
+</div>
+
+<!-- API Service -->
+<script src="services/api.js"></script>
+
+<!-- Main Script -->
+<script>
+const formatCurrency = n => new Intl.NumberFormat('es-MX',{minimumFractionDigits:2}).format(n||0);
+const formatDate = d => new Date(d).toLocaleDateString('es-MX');
+
+let cachedData = {users:[], recetas:[], materiasPrimas:[], ventas:[]};
+const COSTE_ELABORACION = 13.00;
+const GANANCIA_PORCENTAJE = 150;
+
+// Load all data
+async function loadAllData() {
+  try {
+    const [u,r,m,v] = await Promise.all([
+      SweetAPI.getData('users').catch(()=>[]),
+      SweetAPI.getData('recetas').catch(()=>[]),
+      SweetAPI.getData('materias_primas').catch(()=>[]),
+      SweetAPI.getData('ventas').catch(()=>[])
+    ]);
+    cachedData = {users:u, recetas:r, materiasPrimas:m, ventas:v};
+    return true;
+  } catch(e) { console.error('Load error:',e); return false; }
+}
+
+const getActive = arr => arr.filter(x => x.activo !== false);
+
+// Toggle password
+function togglePasswordVisibility() {
+  const p = document.getElementById('password'), i = document.querySelector('.toggle-password');
+  if(!p||!i) return;
+  if(p.type==='password'){p.type='text';i.classList.replace('fa-eye','fa-eye-slash');}
+  else{p.type='password';i.classList.replace('fa-eye-slash','fa-eye');}
+}
+
+// Login
+document.getElementById('login-form')?.addEventListener('submit', async(e)=>{
+  e.preventDefault();
+  const u=document.getElementById('username').value.trim(), p=document.getElementById('password').value;
+  if(!u||!p){Swal.fire('CAMPOS REQUERIDOS','','warning');return;}
+  Swal.fire({title:'INICIANDO...',allowOutsideClick:false,didOpen:()=>Swal.showLoading()});
+  const res = await SweetAPI.loginUser(u,p);
+  if(res.success){
+    await loadAllData();
+    document.getElementById('login-screen').style.display='none';
+    document.getElementById('main-app').classList.remove('hidden');
+    document.getElementById('user-name').textContent=res.user.usuario;
+    document.getElementById('user-role').textContent=res.user.rol;
+    if(res.user.rol!=='Admin') document.querySelectorAll('.admin-only').forEach(el=>el.style.display='none');
+    loadDashboard(); Swal.close();
+  } else { Swal.fire('ERROR',res.error||'Credenciales inválidas','error'); }
+});
+
+// Logout
+document.getElementById('logout-button')?.addEventListener('click',()=>{
+  SweetAPI.logoutUser();
+  document.getElementById('main-app').classList.add('hidden');
+  document.getElementById('login-screen').style.display='flex';
+  document.getElementById('username').value=''; document.getElementById('password').value='';
+});
+
+// Navigation
+document.querySelectorAll('.menu-item').forEach(item=>{
+  item.addEventListener('click',function(){
+    const sec=this.dataset.section;
+    document.querySelectorAll('.content-section').forEach(s=>s.classList.add('hidden'));
+    document.getElementById(sec+'-section')?.classList.remove('hidden');
+    document.querySelectorAll('.menu-item').forEach(m=>m.classList.remove('active'));
+    this.classList.add('active');
+    if(sec==='recipes') loadRecipes();
+    if(sec==='materials') loadMaterials();
+    if(sec==='sales') loadSales();
+    if(sec==='costs') loadCosts();
+    if(sec==='users') loadUsers();
+    if(sec==='dashboard') loadDashboard();
+  });
+});
+
+// Modal close
+document.querySelectorAll('.modal-close').forEach(btn=>btn.addEventListener('click',()=>{
+  btn.closest('.modal-overlay').style.display='none';
+}));
+
+// Image upload
+const dropzone = document.getElementById('recipe-dropzone');
+const fileInput = document.getElementById('recipe-images-input');
+const previewContainer = document.getElementById('recipe-images-preview');
+const urlsInput = document.getElementById('recipe-images-urls');
+let uploadedImages = [];
+
+dropzone?.addEventListener('click', () => fileInput.click());
+fileInput?.addEventListener('change', async (e) => {
+  const files = Array.from(e.target.files);
+  for (const file of files) {
+    try {
+      Swal.fire({title:'SUBIENDO IMAGEN...',allowOutsideClick:false,didOpen:()=>Swal.showLoading()});
+      const result = await SweetAPI.uploadImageToDrive(file);
+      if(result.success){
+        uploadedImages.push(result.directUrl);
+        urlsInput.value = uploadedImages.join(',');
+        const img = document.createElement('img');
+        img.className = 'image-preview';
+        img.src = result.directUrl;
+        previewContainer.appendChild(img);
+        Swal.close();
+      }
+    } catch(err) {
+      Swal.fire('ERROR','No se pudo subir la imagen','error');
+    }
+  }
+});
+
+// Load Recipes
+async function loadRecipes(){
+  const tb=document.getElementById('recipes-table-body'); if(!tb) return;
+  tb.innerHTML='<tr><td colspan="7" class="text-center py-4">Cargando...</td></tr>';
+  if(!cachedData.recetas.length) await SweetAPI.getData('recetas').then(d=>cachedData.recetas=d).catch(()=>{});
+  const recetas=getActive(cachedData.recetas);
+  if(!recetas.length){tb.innerHTML='<tr><td colspan="7" class="text-center py-4">Sin recetas</td></tr>';return;}
+  tb.innerHTML='';
+  recetas.forEach(r=>{
+    const imgs=SweetAPI.getDriveImageUrls(r.imagenes), img=imgs[0]||'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/132.png';
+    const utilidad = (r.precio_venta_completo||0) - (r.costo_receta_total||0) - COSTE_ELABORACION;
+    const row=document.createElement('tr');
+    row.innerHTML=`<td><img src="${img}" class="w-16 h-16 object-cover rounded" style="border:2px solid var(--ditto-purple)"></td>
+      <td class="font-medium">${r.nombre}</td><td>${r.porciones_total}</td>
+      <td>$${formatCurrency(r.costo_receta_total||0)}</td>
+      <td>$${formatCurrency(r.precio_venta_completo||0)}</td>
+      <td class="${utilidad>=0?'profit':'loss'}">$${formatCurrency(utilidad)}</td>
+      <td><button class="cookie-button" style="font-size:0.5rem;padding:4px 8px" onclick="delRecipe(${r.id})"><i class="fas fa-trash"></i></button></td>`;
+    tb.appendChild(row);
+  });
+}
+
+// Load Materials
+async function loadMaterials(){
+  const tb=document.getElementById('materials-table-body'); if(!tb) return;
+  tb.innerHTML='<tr><td colspan="7" class="text-center py-4">Cargando...</td></tr>';
+  if(!cachedData.materiasPrimas.length) await SweetAPI.getData('materias_primas').then(d=>cachedData.materiasPrimas=d).catch(()=>{});
+  const mats=getActive(cachedData.materiasPrimas);
+  if(!mats.length){tb.innerHTML='<tr><td colspan="7" class="text-center py-4">Sin ingredientes</td></tr>';return;}
+  tb.innerHTML='';
+  mats.forEach(m=>{
+    const unitPrice=m.cantidad_presentacion>0?m.precio_compra/(m.cantidad_presentacion*(m.unidad_base==='g'||m.unidad_base==='ml'?1000:1)):0;
+    const row=document.createElement('tr');
+    row.innerHTML=`<td class="font-medium">${m.ingrediente}</td><td>${m.presentacion}</td><td>${m.cantidad_presentacion}</td>
+      <td>${m.unidad_base}</td><td>$${formatCurrency(m.precio_compra)}</td>
+      <td>$${unitPrice.toFixed(4)}/${m.unidad_base}</td>
+      <td><button class="cookie-button" style="font-size:0.5rem;padding:4px 8px" onclick="delMaterial(${m.id})"><i class="fas fa-trash"></i></button></td>`;
+    tb.appendChild(row);
+  });
+}
+
+// Load Sales
+async function loadSales(){
+  const select=document.getElementById('sale-product'); if(!select) return;
+  select.innerHTML='';
+  if(!cachedData.recetas.length) await SweetAPI.getData('recetas').then(d=>cachedData.recetas=d).catch(()=>{});
+  getActive(cachedData.recetas).forEach(r=>{
+    const opt=document.createElement('option');
+    opt.value=r.id; opt.textContent=r.nombre;
+    opt.dataset.priceComplete=r.precio_venta_completo;
+    opt.dataset.pricePortion=r.precio_venta_porcion;
+    select.appendChild(opt);
+  });
+  loadSalesHistory();
+}
+
+async function loadSalesHistory(){
+  const container=document.getElementById('sales-history'); if(!container) return;
+  if(!cachedData.ventas.length) await SweetAPI.getData('ventas').then(d=>cachedData.ventas=d).catch(()=>{});
+  const ventas=getActive(cachedData.ventas).slice(-10).reverse();
+  if(!ventas.length){container.innerHTML='<p class="text-center py-4">Sin ventas</p>';return;}
+  container.innerHTML='';
+  ventas.forEach(v=>{
+    const r=cachedData.recetas.find(x=>x.id==v.receta_id);
+    const div=document.createElement('div');
+    div.className='p-3 rounded-lg';
+    div.style.background='var(--ditto-light)';
+    div.innerHTML=`<div class="font-medium">${r?.nombre||'Producto'}</div>
+      <div class="text-sm">${v.unidades_vendidas}x ${v.tipo_venta} - $${formatCurrency(v.ingreso||0)}</div>
+      <div class="text-xs" style="color:var(--ditto-dark)">${formatDate(v.fecha)}</div>`;
+    container.appendChild(div);
+  });
+}
+
+// Load Costs
+async function loadCosts(){
+  const container=document.getElementById('cost-analysis'); if(!container) return;
+  if(!cachedData.recetas.length) await SweetAPI.getData('recetas').then(d=>cachedData.recetas=d).catch(()=>{});
+  const recetas=getActive(cachedData.recetas);
+  if(!recetas.length){container.innerHTML='<p class="text-center py-4">Sin datos</p>';return;}
+  container.innerHTML='';
+  recetas.forEach(r=>{
+    const costoTotal=(r.costo_receta_total||0)+COSTE_ELABORACION;
+    const utilidad=(r.precio_venta_completo||0)-costoTotal;
+    const margen=costoTotal>0?((utilidad/costoTotal)*100):0;
+    const div=document.createElement('div');
+    div.className='p-4 rounded-lg border-2';
+    div.style.borderColor='var(--ditto-purple)';
+    div.style.background='var(--ditto-light)';
+    div.innerHTML=`<div class="flex justify-between items-center mb-2">
+      <span class="font-bold" style="color:var(--ditto-dark)">${r.nombre}</span>
+      <span class="${utilidad>=0?'profit':'loss'}" style="font-family:'Press Start 2P';font-size:0.6rem">${margen.toFixed(1)}%</span>
+    </div>
+    <div class="grid grid-cols-4 gap-2 text-sm">
+      <div><div style="color:var(--ditto-dark)">Costo:</div><div class="font-bold">$${formatCurrency(costoTotal)}</div></div>
+      <div><div style="color:var(--ditto-dark)">Venta:</div><div class="font-bold">$${formatCurrency(r.precio_venta_completo||0)}</div></div>
+      <div><div style="color:var(--ditto-dark)">Utilidad:</div><div class="font-bold ${utilidad>=0?'profit':'loss'}">$${formatCurrency(utilidad)}</div></div>
+      <div><div style="color:var(--ditto-dark)">Porciones:</div><div class="font-bold">${r.porciones_total||0}</div></div>
+    </div>`;
+    container.appendChild(div);
+  });
+}
+
+// Load Users
+async function loadUsers(){
+  const tb=document.getElementById('users-table'); if(!tb) return;
+  tb.innerHTML='<tr><td colspan="4" class="text-center py-4">Cargando...</td></tr>';
+  if(!cachedData.users.length) await SweetAPI.getData('users').then(d=>cachedData.users=d).catch(()=>{});
+  const users=getActive(cachedData.users);
+  if(!users.length){tb.innerHTML='<tr><td colspan="4" class="text-center py-4">Sin usuarios</td></tr>';return;}
+  tb.innerHTML='';
+  users.forEach(u=>{
+    const row=document.createElement('tr');
+    row.innerHTML=`<td class="font-medium">${u.usuario}</td><td>${u.rol}</td><td>${u.permisos||'-'}</td>
+      <td><button class="cookie-button" style="font-size:0.5rem;padding:4px 8px" onclick="delUser(${u.id})"><i class="fas fa-trash"></i></button></td>`;
+    tb.appendChild(row);
+  });
+}
+
+// Dashboard
+function loadDashboard(){
+  const ventas=getActive(cachedData.ventas);
+  const hoy=new Date().toISOString().split('T')[0];
+  const ventasHoy=ventas.filter(v=>v.fecha===hoy);
+  const totalVentas=ventasHoy.reduce((s,v)=>s+(v.ingreso||0),0);
+  const totalUtilidad=totalVentas*0.4;
+  document.getElementById('dash-sales').textContent=`$${formatCurrency(totalVentas)}`;
+  document.getElementById('dash-profit').textContent=`$${formatCurrency(totalUtilidad)}`;
+  document.getElementById('dash-products').textContent=getActive(cachedData.recetas).length;
+}
+
+// CRUD helpers
+async function delRecipe(id){
+  Swal.fire({title:'¿ELIMINAR?',icon:'warning',showCancelButton:true,confirmButtonText:'SÍ',confirmButtonColor:'var(--ditto-purple)'}).then(async(res)=>{
+    if(res.isConfirmed){ await SweetAPI.apiRequest({action:'delete',table:'recetas',id}); await loadAllData(); loadRecipes(); Swal.fire('ELIMINADO','','success'); }
+  });
+}
+
+async function delMaterial(id){
+  Swal.fire({title:'¿ELIMINAR?',icon:'warning',showCancelButton:true,confirmButtonText:'SÍ',confirmButtonColor:'var(--ditto-purple)'}).then(async(res)=>{
+    if(res.isConfirmed){ await SweetAPI.apiRequest({action:'delete',table:'materias_primas',id}); await loadAllData(); loadMaterials(); Swal.fire('ELIMINADO','','success'); }
+  });
+}
+
+async function delUser(id){
+  Swal.fire({title:'¿ELIMINAR?',icon:'warning',showCancelButton:true,confirmButtonText:'SÍ',confirmButtonColor:'var(--ditto-purple)'}).then(async(res)=>{
+    if(res.isConfirmed){ await SweetAPI.apiRequest({action:'delete',table:'users',id}); await loadAllData(); loadUsers(); Swal.fire('ELIMINADO','','success'); }
+  });
+}
+
+// Form submissions
+document.getElementById('recipe-form')?.addEventListener('submit',async(e)=>{
+  e.preventDefault();
+  const ingredients=[];
+  document.querySelectorAll('#ingredients-container .ingredient-row').forEach(row=>{
+    const mpId=row.querySelector('select')?.value;
+    const cant=parseFloat(row.querySelector('input[type="number"]')?.value)||0;
+    if(mpId&&cant>0) ingredients.push({materia_prima_id:mpId,cantidad:cant});
+  });
+  
+  // Calcular costo de ingredientes
+  let costoIngredientes=0;
+  ingredients.forEach(ing=>{
+    const mat=cachedData.materiasPrimas.find(m=>m.id==ing.materia_prima_id);
+    if(mat){
+      const unitCost=mat.precio_compra/(mat.cantidad_presentacion*(mat.unidad_base==='g'||mat.unidad_base==='ml'?1000:1));
+      costoIngredientes+=unitCost*ing.cantidad;
+    }
+  });
+  
+  const porciones=parseInt(document.getElementById('recipe-portions').value)||1;
+  const pricing=SweetAPI.calculateRecipePricing(costoIngredientes,porciones,parseInt(document.getElementById('recipe-profit-pct').value)||150);
+  
+  Swal.fire({title:'GUARDANDO...',allowOutsideClick:false,didOpen:()=>Swal.showLoading()});
+  const data={
+    nombre:document.getElementById('recipe-name').value,
+    imagenes:document.getElementById('recipe-images-urls').value,
+    porciones_total:porciones,
+    elaboracion:document.getElementById('recipe-preparation').value,
+    costo_receta_total:costoIngredientes,
+    costo_porcion:pricing.costoPorcion,
+    coste_elaboracion:COSTE_ELABORACION,
+    venta_final_receta:pricing.ventaFinalReceta,
+    precio_venta_completo:pricing.precioVentaCompleto,
+    precio_venta_porcion:pricing.precioVentaPorcion,
+    punto_equilibrio:pricing.puntoEquilibrio,
+    utilidad_bruta:pricing.utilidadBruta,
+    utilidad_neta:pricing.utilidadNeta,
+    ganancia_porcentaje:parseInt(document.getElementById('recipe-profit-pct').value)||150,
+    activo:true
+  };
+  const res=await SweetAPI.apiRequest({action:'create',table:'recetas',values:data});
+  Swal.close();
+  if(res.success){ document.getElementById('recipe-modal').style.display='none'; e.target.reset(); uploadedImages=[]; previewContainer.innerHTML=''; await loadAllData(); loadRecipes(); Swal.fire('¡GUARDADO!','','success'); }
+  else { Swal.fire('ERROR','','error'); }
+});
+
+document.getElementById('material-form')?.addEventListener('submit',async(e)=>{
+  e.preventDefault();
+  Swal.fire({title:'GUARDANDO...',allowOutsideClick:false,didOpen:()=>Swal.showLoading()});
+  const data={
+    ingrediente:document.getElementById('material-name').value,
+    presentacion:document.getElementById('material-presentation').value,
+    cantidad_presentacion:parseFloat(document.getElementById('material-amount').value),
+    unidad_base:document.getElementById('material-unit').value,
+    precio_compra:parseFloat(document.getElementById('material-price').value),
+    activo:true
+  };
+  const res=await SweetAPI.apiRequest({action:'create',table:'materias_primas',values:data});
+  Swal.close();
+  if(res.success){ document.getElementById('material-modal').style.display='none'; e.target.reset(); await loadAllData(); loadMaterials(); Swal.fire('¡GUARDADO!','','success'); }
+  else { Swal.fire('ERROR','','error'); }
+});
+
+document.getElementById('user-form')?.addEventListener('submit',async(e)=>{
+  e.preventDefault();
+  Swal.fire({title:'GUARDANDO...',allowOutsideClick:false,didOpen:()=>Swal.showLoading()});
+  const data={
+    usuario:document.getElementById('user-name-input').value,
+    password_hash:document.getElementById('user-password').value,
+    rol:document.getElementById('user-role').value,
+    permisos:document.getElementById('user-role').value==='Admin'?'total':'limitado',
+    activo:true
+  };
+  const res=await SweetAPI.apiRequest({action:'create',table:'users',values:data});
+  Swal.close();
+  if(res.success){ document.getElementById('user-modal').style.display='none'; e.target.reset(); await loadAllData(); loadUsers(); Swal.fire('¡USUARIO CREADO!','','success'); }
+  else { Swal.fire('ERROR','','error'); }
+});
+
+document.getElementById('complete-sale-btn')?.addEventListener('click',async()=>{
+  const select=document.getElementById('sale-product');
+  if(!select||!select.value){Swal.fire('SELECCIONA PRODUCTO','','warning');return;}
+  const option=select.options[select.selectedIndex];
+  const type=document.getElementById('sale-type').value;
+  const qty=parseInt(document.getElementById('sale-quantity').value)||1;
+  const price=type==='completo'?parseFloat(option.dataset.priceComplete||0):parseFloat(option.dataset.pricePortion||0);
+  const total=price*qty;
+  
+  Swal.fire({title:'¿REGISTRAR VENTA?',icon:'question',showCancelButton:true,confirmButtonText:'SÍ',confirmButtonColor:'var(--ditto-purple)'}).then(async(res)=>{
+    if(res.isConfirmed){
+      const data={
+        fecha:new Date().toISOString().split('T')[0],
+        receta_id:parseInt(select.value),
+        unidades_vendidas:qty,
+        tipo_venta:type,
+        ingreso:total,
+        activo:true
+      };
+      await SweetAPI.apiRequest({action:'create',table:'ventas',values:data});
+      await loadAllData(); loadSales(); loadDashboard();
+      Swal.fire('¡VENTA REGISTRADA!','','success');
+    }
+  });
+});
+
+// Open modals
+document.getElementById('add-recipe-btn')?.addEventListener('click',()=>{
+  document.getElementById('ingredients-container').innerHTML='';
+  addIngredientRow();
+  document.getElementById('recipe-modal').style.display='flex';
+});
+document.getElementById('add-material-btn')?.addEventListener('click',()=>{ document.getElementById('material-modal').style.display='flex'; });
+document.getElementById('add-user-btn')?.addEventListener('click',()=>{ document.getElementById('user-modal').style.display='flex'; });
+
+// Add ingredient row
+function addIngredientRow(){
+  const container=document.getElementById('ingredients-container');
+  const row=document.createElement('div');
+  row.className='ingredient-row';
+  row.style.cssText='display:flex;gap:10px;margin-bottom:10px;';
+  row.innerHTML=`
+    <select class="form-select" style="flex:2"><option value="">INGREDIENTE...</option></select>
+    <input type="number" class="form-input" style="flex:1" min="0.01" step="0.01" placeholder="CANT.">
+    <button type="button" class="cookie-button" style="font-size:0.5rem;padding:8px" onclick="this.parentElement.remove()"><i class="fas fa-trash"></i></button>
+  `;
+  container.appendChild(row);
+  // Load ingredients
+  const select=row.querySelector('select');
+  getActive(cachedData.materiasPrimas).forEach(m=>{
+    const opt=document.createElement('option');
+    opt.value=m.id; opt.textContent=m.ingrediente;
+    select.appendChild(opt);
+  });
+}
+document.getElementById('add-ingredient-btn')?.addEventListener('click',addIngredientRow);
+
+// Init
+document.addEventListener('DOMContentLoaded',()=>{
+  if(SweetAPI.getCurrentUser()){
+    document.getElementById('login-screen').style.display='none';
+    document.getElementById('main-app').classList.remove('hidden');
+    const u=SweetAPI.getCurrentUser();
+    document.getElementById('user-name').textContent=u.usuario;
+    document.getElementById('user-role').textContent=u.rol;
+    if(u.rol!=='Admin') document.querySelectorAll('.admin-only').forEach(el=>el.style.display='none');
+    loadAllData().then(loadDashboard);
+  }
+});
+</script>
+</body>
+</html>
